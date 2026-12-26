@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -122,7 +123,7 @@ fun DashboardScreen(
 
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = onNavigateCoach, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Default.Chat, contentDescription = null)
+                    Icon(Icons.AutoMirrored.Filled.Chat, contentDescription = null)
                     Spacer(modifier = Modifier.width(4.dp))
                     Text("AI Coach")
                 }
@@ -191,7 +192,7 @@ fun WorkoutCard(workout: com.example.data.WorkoutEntity, onUpdate: (Boolean, Int
             }
 
             if (expanded) {
-                Divider()
+                HorizontalDivider()
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = completed, onCheckedChange = { completed = it })
                     Text("Mark as Completed")

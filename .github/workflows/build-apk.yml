@@ -171,9 +171,7 @@ jobs:
           EXPECTED_DIGEST=""
 
           FILES=(
-            "app/build/outputs/apk/release/app-arm64-v8a-release.apk"
-            "app/build/outputs/apk/release/app-armeabi-v7a-release.apk"
-            "app/build/outputs/apk/release/app-universal-release.apk"
+            "app/build/outputs/apk/release/app-release.apk"
           )
           if [ "${{ inputs.build_aab == true }}" = "true" ]; then
             FILES+=("app/build/outputs/bundle/release/app-release.aab")
@@ -209,14 +207,14 @@ jobs:
           set -euo pipefail
           APP_VERSION_NAME=$(sed -n 's/.*versionName[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' app/build.gradle.kts | head -n 1)
           if [ -z "$APP_VERSION_NAME" ]; then
-            APP_VERSION_NAME="1.2.0.${GITHUB_RUN_NUMBER}"
+            APP_VERSION_NAME="1.3.1.${GITHUB_RUN_NUMBER}"
           fi
 
           RELEASE_DIR="${RUNNER_TEMP}/release-asset-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
           mkdir -p "$RELEASE_DIR"
 
-          cp "app/build/outputs/apk/release/app-universal-release.apk" "${RELEASE_DIR}/pacepilot-v${APP_VERSION_NAME}-universal-release.apk"
-          PRIMARY_NAME="pacepilot-v${APP_VERSION_NAME}-universal-release.apk"
+          cp "app/build/outputs/apk/release/app-release.apk" "${RELEASE_DIR}/pacepilot-v${APP_VERSION_NAME}-release.apk"
+          PRIMARY_NAME="pacepilot-v${APP_VERSION_NAME}-release.apk"
 
           echo "release_dir=${RELEASE_DIR}" >> "$GITHUB_OUTPUT"
           echo "asset_name=${PRIMARY_NAME}" >> "$GITHUB_OUTPUT"

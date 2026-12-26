@@ -8,7 +8,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-@Database(entities = [WorkoutEntity::class, UserProfileEntity::class], version = 1, exportSchema = false)
+@Database(entities = [WorkoutEntity::class, UserProfileEntity::class, GpxRouteEntity::class], version = 2, exportSchema = false)
 abstract class StaminaDatabase : RoomDatabase() {
     abstract fun staminaDao(): StaminaDao
 
@@ -25,7 +25,7 @@ abstract class StaminaDatabase : RoomDatabase() {
                     StaminaDatabase::class.java,
                     "stamina_database"
                 )
-                    .fallbackToDestructiveMigration()
+                    .fallbackToDestructiveMigration(true)
                     .addCallback(DatabaseCallback())
                     .build()
                 INSTANCE = instance

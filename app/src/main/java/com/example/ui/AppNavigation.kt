@@ -46,7 +46,7 @@ fun AppNavigation() {
             )
         }
         composable(Screen.GpsTracker.route) {
-            GpsTrackerScreen(onBack = { navController.popBackStack() })
+            GpsTrackerScreen(viewModel = viewModel, onBack = { navController.popBackStack() })
         }
         composable(Screen.RoutePlanner.route) {
             RoutePlannerScreen(onBack = { navController.popBackStack() })

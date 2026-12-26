@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -19,13 +19,16 @@ fun ProgressAnalyticsScreen(viewModel: StaminaViewModel, onBack: () -> Unit) {
     val totalDistance = completedWorkouts.sumOf { it.plannedDistanceKm }
     val totalCalories = completedWorkouts.sumOf { it.caloriesEstimate }
 
+    // Calculate streak
+    val streak = completedWorkouts.map { it.dayNumber }.distinct().size
+
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Fitness Progress Analytics") },
+                title = { Text("Analytics & Milestone Badges") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
@@ -40,12 +43,21 @@ fun ProgressAnalyticsScreen(viewModel: StaminaViewModel, onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                MetricCard("Completed Workouts", "${completedWorkouts.size} / 42", Modifier.weight(1f))
+                MetricCard("Active Streak", "$streak Days 🔥", Modifier.weight(1f))
                 MetricCard("Total Distance", String.format("%.1f km", totalDistance), Modifier.weight(1f))
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                MetricCard("Est. Calories Burned", "$totalCalories kcal", Modifier.weight(1f))
+                MetricCard("Est. Calories", "$totalCalories kcal", Modifier.weight(1f))
                 MetricCard("Stamina Trend", "Improving 📈", Modifier.weight(1f))
+            }
+
+            // Milestone Badges Section
+            Text("Endurance Milestone Badges", style = MaterialTheme.typography.titleMedium)
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                BadgeItem(title = "Starter", unlocked = completedWorkouts.isNotEmpty(), modifier = Modifier.weight(1f))
+                BadgeItem(title = "5km Club", unlocked = totalDistance >= 5.0, modifier = Modifier.weight(1f))
+                BadgeItem(title = "Streak Master", unlocked = streak >= 3, modifier = Modifier.weight(1f))
+                BadgeItem(title = "Loop Pro", unlocked = completedWorkouts.size >= 10, modifier = Modifier.weight(1f))
             }
 
             Text("21-Day Schedule Overview", style = MaterialTheme.typography.titleLarge)
@@ -87,6 +99,25 @@ fun MetricCard(label: String, value: String, modifier: Modifier = Modifier) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(value, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+        }
+    }
+}
+
+@Composable
+fun BadgeItem(title: String, unlocked: Boolean, modifier: Modifier = Modifier) {
+    Card(
+        modifier = modifier,
+        colors = CardDefaults.cardColors(
+            containerColor = if (unlocked) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.surfaceVariant
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp).fillMaxWidth(),
+            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(if (unlocked) "🏅" else "🔒", style = MaterialTheme.typography.titleLarge)
+            Text(title, style = MaterialTheme.typography.labelMedium)
         }
     }
 }

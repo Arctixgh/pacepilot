@@ -18,7 +18,7 @@ class ExampleRobolectricTest {
     val context = ApplicationProvider.getApplicationContext<Context>()
     val appName = context.getString(R.string.app_name)
     assertTrue("Expected non-blank app_name", appName.isNotBlank())
-    assertTrue("Expected version code >= 5", BuildConfig.VERSION_CODE >= 5)
-    assertEquals("1.2.1", BuildConfig.VERSION_NAME)
+    assertTrue("Expected version code >= 7", BuildConfig.VERSION_CODE >= 7)
+    assertEquals("1.3.1", BuildConfig.VERSION_NAME)
   }
 }

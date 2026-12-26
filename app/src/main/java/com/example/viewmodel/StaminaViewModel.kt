@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.AiCoachRepository
+import com.example.data.GpxRouteEntity
 import com.example.data.StaminaDatabase
 import com.example.data.UserProfileEntity
 import com.example.data.WorkoutEntity
@@ -11,6 +12,9 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class StaminaViewModel(application: Application) : AndroidViewModel(application) {
     private val dao = StaminaDatabase.getDatabase(application).staminaDao()
@@ -21,6 +25,9 @@ class StaminaViewModel(application: Application) : AndroidViewModel(application)
 
     val userProfile: StateFlow<UserProfileEntity?> = dao.getUserProfile()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
+    val gpxRoutes: StateFlow<List<GpxRouteEntity>> = dao.getAllGpxRoutes()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     fun completeAssessment(
         continuousJogMinutes: Int,
@@ -57,6 +64,21 @@ class StaminaViewModel(application: Application) : AndroidViewModel(application)
 
     suspend fun fetchAiCoachAdvice(prompt: String): String {
         return aiRepository.getCoachingAdvice(prompt)
+    }
+
+    fun saveGpxRoute(name: String, distance: Double, durationSec: Long, waypointsJson: String, gpxXml: String) {
+        viewModelScope.launch {
+            dao.insertGpxRoute(
+                GpxRouteEntity(
+                    routeName = name,
+                    date = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date()),
+                    distanceKm = distance,
+                    durationSeconds = durationSec,
+                    waypointsJson = waypointsJson,
+                    gpxXmlContent = gpxXml
+                )
+            )
+        }
     }
 
     fun advanceDay() {

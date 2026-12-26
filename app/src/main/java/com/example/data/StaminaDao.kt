@@ -34,4 +34,10 @@ interface StaminaDao {
 
     @Query("UPDATE user_profile SET currentDay = :day WHERE id = 1")
     suspend fun updateCurrentDay(day: Int)
+
+    @Query("SELECT * FROM gpx_routes ORDER BY id DESC")
+    fun getAllGpxRoutes(): Flow<List<GpxRouteEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertGpxRoute(route: GpxRouteEntity): Long
 }
