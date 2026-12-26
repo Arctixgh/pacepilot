@@ -1,0 +1,9 @@
+{
+  "name": "PacePilot",
+  "description": "PacePilot: AI-powered running coach, GPS fitness tracker, stamina improvement and intelligent route planner.",
+  "requestFramePermissions": [
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.ACCESS_COARSE_LOCATION"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
